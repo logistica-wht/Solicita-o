@@ -1,51 +1,33 @@
 {
   "name": "solicitacao-nf",
-  "version": "1.0.0",
-  "description": "Solicitação de Nota Fiscal - Wheaton Decor",
-  "main": "main.js",
+  "productName": "Solicitação de Nota Fiscal",
+  "version": "1.1.0",
+  "description": "Formulário de Solicitação de Nota Fiscal",
   "author": "Wheaton Decor",
-  "license": "UNLICENSED",
   "private": true,
+  "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win --publish never"
+    "instalador": "electron-builder --win --publish never"
   },
   "devDependencies": {
-    "electron": "^33.2.0",
-    "electron-builder": "^25.1.8"
+    "electron": "^45.0.0",
+    "electron-builder": "^26.15.0"
   },
   "build": {
-    "appId": "br.com.wheaton.solicitacaonf",
-    "productName": "Solicitação NF",
-    "files": [
-      "main.js",
-      "index.html",
-      "manifest.webmanifest",
-      "icons/**"
-    ],
-    "directories": {
-      "buildResources": "build",
-      "output": "dist"
-    },
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "icon": "build/icon.ico",
-      "artifactName": "Instalador-Solicitacao-NF-${version}.${ext}"
-    },
+    "appId": "br.com.wheatondecor.solicitacaonf",
+    "files": ["index.html", "main.js", "preload.js", "icons/**"],
+    "directories": {"output": "dist", "buildResources": "build"},
+    "win": {"target": "nsis", "icon": "build/icon.ico"},
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
+      "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
-      "shortcutName": "Solicitação NF",
-      "language": "1046"
+      "shortcutName": "Solicitação de Nota Fiscal",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Instalador-Solicitacao-NF-${version}.exe"
     }
   }
 }

@@ -1,32 +1,16 @@
 {
   "name": "Solicitação de Nota Fiscal",
   "short_name": "Solicitação NF",
-  "description": "Formulário de Solicitação de NF preenchido automaticamente a partir da pasta com retrabalho, itens ativos e custos.",
   "lang": "pt-BR",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1f4e8c",
   "icons": [
-    {
-      "src": "icons/icon-v3-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-v3-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-v3-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "id": "./index.html?app=nf-v3"
+    {"src": "icons/icon-v3-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-v3-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-v3-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
 }
