@@ -31,7 +31,21 @@ Os arquivos são reconhecidos pelas colunas, não pelo nome. Podem estar em arqu
 3. Vá em **Settings ▸ Pages**, em *Build and deployment* escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`, e salve.
 4. Em alguns minutos o app estará em `https://SEU-USUARIO.github.io/solicitacao-nf/`.
 
-## Instalar
+## Instalar no Windows (instalador .exe, recomendado)
+
+O repositório já tem um fluxo do GitHub que gera o instalador sozinho:
+
+1. Envie todos os arquivos para o repositório (incluindo as pastas `build` e `icons`).
+   - O envio pelo site do GitHub costuma ignorar pastas que começam com ponto. Por isso, confira se existe `.github/workflows/instalador-windows.yml` no repositório. Se não existir, clique em **Add file ▸ Create new file**, digite o nome `.github/workflows/instalador-windows.yml` (as barras criam as pastas) e cole o conteúdo do arquivo `copiar-para-github/instalador-windows.yml`.
+2. Abra a aba **Actions**, escolha **Gerar instalador Windows** e clique em **Run workflow**. Se a aba pedir, habilite os workflows.
+3. Espere uns 3 a 5 minutos. Ao terminar, abra a execução e baixe o arquivo em **Artifacts ▸ instalador-windows** (dentro vem `Instalador-Solicitacao-NF-1.0.0.exe`).
+4. Execute o instalador no computador. Ele cria o atalho na área de trabalho e no menu Iniciar, com o logotipo como ícone, e funciona sem internet.
+
+Para gerar uma nova versão, rode o fluxo de novo (ou crie uma tag `v1.0.1`, que também publica o instalador em **Releases**). O Windows pode mostrar o aviso "SmartScreen" porque o instalador não é assinado digitalmente: clique em *Mais informações ▸ Executar assim mesmo*.
+
+## Instalar pelo navegador (PWA)
+
+Só funciona abrindo o endereço `https://` do GitHub Pages, nunca pelo arquivo no computador. Se já tinha instalado antes, **desinstale o app antigo** (Chrome: `chrome://apps` ▸ clique direito ▸ Remover) e abra o endereço com Ctrl+F5 antes de instalar de novo, senão o ícone antigo continua.
 
 - **Chrome ou Edge (computador)**: abra o endereço e clique no ícone de instalar na barra de endereços (ou menu ▸ *Instalar Solicitação de Nota Fiscal*).
 - **Android**: menu do Chrome ▸ *Instalar app*. No celular a escolha de pasta é limitada; use **Selecionar arquivos**.
@@ -44,6 +58,9 @@ Troque os arquivos no repositório e aumente o número de `VERSAO` em `sw.js` (e
 
 ```
 index.html              formulário e toda a lógica
+main.js, package.json   empacotamento do instalador Windows (Electron)
+.github/workflows/      gera o instalador .exe no GitHub
+build/icon.ico          ícone do instalador
 manifest.webmanifest    dados do aplicativo instalável
 sw.js                   cache para uso sem internet
 icons/                  ícones do aplicativo
