@@ -11,7 +11,7 @@ Formulário de Solicitação de NF que se preenche sozinho a partir de uma pasta
    - **Custos (preço dos produtos)**: colunas `ITEM` e `CUSTO` (aba `CUSTOS`).
 3. Confira o quadro de avisos, ajuste o que for preciso e clique em **Imprimir**.
 
-Os arquivos são reconhecidos pelas colunas, não pelo nome. Podem estar em arquivos separados ou na mesma planilha (.xlsx, .xlsm ou .csv). Havendo mais de uma versão do mesmo tipo, vale a mais recente pela data de modificação.
+Os arquivos são reconhecidos pelas colunas, não pelo nome. Podem estar em arquivos separados ou na mesma planilha (.xlsx, .xlsm, .ods ou .csv). Se a pasta tiver várias planilhas de retrabalho, só a **mais recente** (pela data de modificação do arquivo) é usada; as outras aparecem como ignoradas no quadro de avisos. Itens ativos e custos também priorizam o arquivo mais novo.
 
 ## Regras de cálculo
 
@@ -21,6 +21,7 @@ Os arquivos são reconhecidos pelas colunas, não pelo nome. Podem estar em arqu
 - **Descrição, peso bruto e líquido, volume**: vêm dos itens ativos. Peso bruto = `PESO_BRT` × qtd ÷ 1000; peso líquido = `PESO_LIQ` × qtd; volume = `VOLUME` × paletes.
 - **Item que não está exatamente nas listas**: usa a média dos itens da mesma família (mesmos 5 primeiros caracteres e mesmo final, ex.: `P001`). Esses valores ficam em amarelo na tela e são listados no quadro de avisos. Se nada parecido existir, o preço usa 2,000.
 - **Razão social**: escolhida pelo título da planilha de retrabalho quando contém o nome (ex.: "CARGA FOCUS").
+- **Impressão**: a folha sai em uma única página A4 retrato, com o logotipo Wheaton Decor como marca d'água centralizada.
 - **Pular linha entre itens**: ligado por padrão (8 itens por folha); desmarque para 16 itens por folha. Acima disso, o sistema cria mais folhas (botões ‹ ›) e cada folha é impressa separadamente.
 
 ## Publicar no GitHub Pages
