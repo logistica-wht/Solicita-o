@@ -1,0 +1,16 @@
+{
+  "name": "Solicitação de Nota Fiscal",
+  "short_name": "Solicitação NF",
+  "description": "Formulário de Solicitação de NF preenchido automaticamente a partir da pasta com retrabalho, itens ativos e custos.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f4e8c",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
