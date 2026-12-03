@@ -1,7 +1,7 @@
 // Service worker: guarda os arquivos do app para funcionar sem internet.
 // Ao publicar uma nova versão, aumente o número em VERSAO.
-const VERSAO = "nf-v3";
-const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
+const VERSAO = "nf-v4";
+const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-v3-192.png", "./icons/icon-v3-512.png", "./icons/icon-v3-maskable-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
